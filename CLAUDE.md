@@ -85,6 +85,7 @@ Upstream quirks:
 Scripts and CI:
 
 - Version lookups that call an upstream API run in every `stale()` subshell during publishing. Cache the result (see `forgejo_tracks` in `packages/_shared/forgejo/common.sh`) and fall back to a mirror, or the publish log fills with 5xx errors.
+- The package table on the site takes the first description line straight from `packages/NAME/nfpm.yaml`, before `prepare` fills in any placeholders. A shared `nfpm.yaml` with a placeholder on that line needs `SUMMARY` set in `package.sh` (nexttrace, forgejo), or the placeholder shows up on repo.xtom.com.
 - A package that deliberately follows an older line (e.g. `forgejo-lts`) must filter `versions()`, or `check.sh` keeps warning about the newer one.
 - The bot pushes "chore: publish ..." commits to `main`; pull with `--rebase` before pushing.
 - `ci.yml` ignores changes to `versions.json` and Markdown files, so a docs-only push runs no CI.

@@ -62,6 +62,8 @@ forgejo_branches() {
   fi
   BRANCHES=()
   [[ -z $major ]] || BRANCHES=("$major")
+  # For the table on the site; the same line as in nfpm.yaml.
+  SUMMARY="Self-hosted lightweight software forge${major:+ (Forgejo $major)}"
 }
 
 TEST_CMD='

@@ -2,7 +2,8 @@
 # The three builds of NextTrace (nexttrace, nexttrace-tiny, ntr), one package
 # each as in upstream's own apt repository (nxtrace/nexttrace-debs). They
 # install side by side; the command has the package's name. A package.sh sets
-# NEXTTRACE_SUMMARY and NEXTTRACE_DESC (one line each) and sources this file.
+# SUMMARY (also shown in the table on the site) and NEXTTRACE_DESC, one line
+# each, and sources this file.
 UPSTREAM=nxtrace/NTrace-core
 BRANCHES=(1)
 # ntr --version prints the credits without a version number.
@@ -17,5 +18,5 @@ prepare() {
   check_glibc "dl/$file"
   install -Dm755 "dl/$file" "$PKG_NAME"
   download "https://raw.githubusercontent.com/$UPSTREAM/v$1/LICENSE" LICENSE
-  sed -i -e "s/@NAME@/$PKG_NAME/g" -e "s|@SUMMARY@|$NEXTTRACE_SUMMARY|" -e "s|@DESC@|$NEXTTRACE_DESC|" nfpm.yaml
+  sed -i -e "s/@NAME@/$PKG_NAME/g" -e "s|@SUMMARY@|$SUMMARY|" -e "s|@DESC@|$NEXTTRACE_DESC|" nfpm.yaml
 }

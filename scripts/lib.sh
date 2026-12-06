@@ -87,6 +87,7 @@ load_package() {
   TEST_CMD=
   SERVICE_TEST=
   TEST_DEPS=()
+  SUMMARY=
   unset -f versions prepare
   # Default: stable GitHub releases of $UPSTREAM.
   versions() { gh_versions "$UPSTREAM"; }

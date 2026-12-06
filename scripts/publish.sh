@@ -330,6 +330,8 @@ done | jq -Rn '[inputs | split(" ") | {key: .[0], value: .[1]}] | group_by(.key)
   | from_entries' > "$VERSIONS_FILE"
 
 # The README on the site is site/README.md with the package table filled in.
+# The description is the first line of nfpm.yaml's, or SUMMARY from package.sh
+# when that line has placeholders (shared nfpm.yaml files).
 # xtom.key on the server is maintained by hand and never touched here.
 {
   echo '| Package | Version | Architectures | Description |'
@@ -339,7 +341,7 @@ done | jq -Rn '[inputs | split(" ") | {key: .[0], value: .[1]}] | group_by(.key)
     printf '| [%s](%s) | %s | %s | %s |\n' "$name" \
       "$(sed -n 's/^homepage: //p' "$PKG_DIR/nfpm.yaml")" \
       "$(jq -r --arg n "$name" '.[$n] | map(sub("-[^-]*$"; "")) | join(", ")' "$VERSIONS_FILE")" \
-      "${ARCHS[*]}" "$(sed -n '/^description:/{n;s/^ *//p}' "$PKG_DIR/nfpm.yaml")"
+      "${ARCHS[*]}" "${SUMMARY:-$(sed -n '/^description:/{n;s/^ *//p}' "$PKG_DIR/nfpm.yaml")}"
   done
 } > "$WORK/packages.md"
 sed -e "/<!-- packages -->/{r $WORK/packages.md" -e 'd}' "$ROOT/site/README.md" > "$repo/README.md"
