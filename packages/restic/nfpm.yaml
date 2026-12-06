@@ -1,0 +1,49 @@
+name: restic
+arch: ${ARCH}
+version: ${VERSION}
+# Debian, Ubuntu and EPEL ship their own, older "restic"; the epoch makes ours always win.
+epoch: 1
+release: ${RELEASE}
+section: admin
+priority: optional
+maintainer: xTom <packages@xtom.com>
+vendor: xTom
+homepage: https://restic.net
+license: BSD-2-Clause
+description: |-
+  Backup program with deduplication and encryption
+  restic backs up files to a local directory, SFTP, a REST server, S3 and
+  compatible services, Backblaze B2, Azure, Google Cloud Storage or any
+  rclone remote. Data is deduplicated, and encrypted before it leaves the
+  machine. Snapshots can be mounted as a filesystem.
+suggests:
+  - ca-certificates
+# "restic mount" runs fusermount. Recommended, as in Debian's and EPEL's own
+# restic; on EL only fuse (not fuse3) has a command of that name.
+overrides:
+  deb:
+    recommends:
+      - fuse3 | fuse
+  rpm:
+    recommends:
+      - fuse
+contents:
+  - src: ./restic
+    dst: /usr/bin/restic
+    file_info: {mode: 0755}
+  - src: ./man/
+    dst: /usr/share/man/man1/
+    type: tree
+  - src: ./restic.bash
+    dst: /usr/share/bash-completion/completions/restic
+  - src: ./restic.zsh
+    dst: /usr/share/zsh/site-functions/_restic
+  - src: ./restic.fish
+    dst: /usr/share/fish/vendor_completions.d/restic.fish
+  - src: ./LICENSE
+    dst: /usr/share/doc/restic/copyright
+    packager: deb
+  - src: ./LICENSE
+    dst: /usr/share/licenses/restic/LICENSE
+    type: license
+    packager: rpm

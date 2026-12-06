@@ -66,6 +66,7 @@ Testing:
 
 - The Ubuntu Docker image excludes `/usr/share/doc` and `/usr/share/man` on install, so `test -f` on them fails there. Check the package's file list instead: `if command -v dpkg >/dev/null; then dpkg -L NAME; else rpm -ql NAME; fi | grep -q PATH`.
 - The Debian image has no `ps`. Check a service's user with `stat -c %U /proc/$(systemctl show -p MainPID --value UNIT)`.
+- The Rocky image has no `cmp` or `diff`; compare files with `sha256sum`.
 - `$VERSION` is not set inside `TEST_CMD` and `SERVICE_TEST`.
 - A simple TCP service for tunnel tests: `systemd-run --unit echo systemd-socket-activate -l 127.0.0.1:8080 --inetd -a cat`.
 - Test the real behaviour under systemd (`SERVICE_TEST`), not just that the unit file exists. Several bugs below only showed up there.
@@ -79,6 +80,7 @@ Upstream quirks:
 - GoBackup's web UI and API default to 0.0.0.0:2703 without a password and can download backups; the shipped configuration binds it to 127.0.0.1. Without a model, `gobackup run` exits with status 1 (hence `RestartPreventExitStatus=1`).
 - opencode's x64 and x64-baseline tarballs can differ by one byte in the Bun trailer; the package uses the baseline build. bun has a similar check that may fail one day for the same reason.
 - `ntr --version` prints NextTrace's credits without a version number; only `nexttrace` and `nexttrace-tiny` print one.
+- restic runs `fusermount` for `restic mount`. On Debian and Ubuntu `fuse3` has that command; on EL only `fuse` does (`fuse3` has `fusermount3`), so the package recommends a different one per format.
 - cloudflared's self-update is disabled by the marker file `/usr/local/etc/cloudflared/.installedFromPackageManager`, which the package creates.
 - Gitea and Forgejo run as `git`, like upstream's docs and the default SSH clone URL `git@host`. Users migrating a manual install that used another user (e.g. `gitea`) need a `systemctl edit` override with `User=`, `Group=` and `Environment=USER=... HOME=...`, then `gitea admin regenerate keys` and `regenerate hooks` (the old `authorized_keys` and hooks contain the old binary path).
 

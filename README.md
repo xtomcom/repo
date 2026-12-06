@@ -39,6 +39,7 @@ Packages use official release binaries from upstream distribution channels, incl
 | `rathole` | [rathole-org/rathole](https://github.com/rathole-org/rathole) | amd64, arm64 | `rathole-server.service` and/or `rathole-client.service`, configs in `/etc/rathole/server.toml` and `/etc/rathole/client.toml`, not enabled by default |
 | `rclone` | [rclone/rclone](https://github.com/rclone/rclone) | amd64, arm64 | |
 | `rdap` | [xtomcom/rdap](https://github.com/xtomcom/rdap) | amd64, arm64 | Replaces Debian/Ubuntu's `rdap` (OpenRDAP). Optional API server: `rdap.service`, config in `/etc/default/rdap`, not enabled by default |
+| `restic` | [restic/restic](https://github.com/restic/restic) | amd64, arm64 | Replaces the distribution's `restic`. Update with apt/dnf, not `restic self-update`. [Notes](packages/restic/README.md) |
 | `rustfs` | [rustfs/rustfs](https://github.com/rustfs/rustfs) | amd64, arm64 | `rustfs.service`, config in `/etc/default/rustfs`, not enabled by default |
 | `see` | [sdotee/cli](https://github.com/sdotee/cli) | amd64, arm64 | Also installable as `see-cli` |
 | `vaultwarden` | [xtomcom/vaultwarden](https://github.com/xtomcom/vaultwarden) | amd64, arm64 | `vaultwarden.service`, config in `/etc/vaultwarden/vaultwarden.env`, not enabled by default. [Setup notes](packages/vaultwarden/README.md) |
