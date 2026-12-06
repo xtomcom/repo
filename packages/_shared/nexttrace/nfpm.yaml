@@ -1,0 +1,28 @@
+# nexttrace, nexttrace-tiny and ntr. Placeholders, filled in by prepare() in
+# common.sh: @NAME@ (the package and its command), @SUMMARY@, @DESC@.
+name: @NAME@
+arch: ${ARCH}
+version: ${VERSION}
+release: ${RELEASE}
+depends:
+  - ca-certificates
+section: net
+priority: optional
+maintainer: xTom <packages@xtom.com>
+vendor: xTom
+homepage: https://www.nxtrace.org
+license: GPL-3.0-only
+description: |-
+  @SUMMARY@
+  @DESC@
+contents:
+  - src: ./@NAME@
+    dst: /usr/bin/@NAME@
+    file_info: {mode: 0755}
+  - src: ./LICENSE
+    dst: /usr/share/doc/@NAME@/copyright
+    packager: deb
+  - src: ./LICENSE
+    dst: /usr/share/licenses/@NAME@/LICENSE
+    type: license
+    packager: rpm
