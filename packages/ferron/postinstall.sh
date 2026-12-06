@@ -12,7 +12,7 @@ for d in /var/lib/ferron /var/log/ferron; do
 done
 if [ ! -e /var/www/ferron ]; then
   mkdir -p /var/www
-  cp -r /usr/share/ferron/wwwroot /var/www/ferron
+  cp -R /usr/share/ferron/wwwroot /var/www/ferron
   chown -R ferron:ferron /var/www/ferron
 fi
 # On a fresh install, say how to start the service (deb: no old version; rpm: 1).

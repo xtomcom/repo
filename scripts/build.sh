@@ -24,7 +24,7 @@ for arch in "${archs[@]}"; do
   rm -rf "$stage"
   mkdir -p "$stage/dl"
   # -L: package dirs may link to files shared under packages/_shared/.
-  cp -rL "$PKG_DIR/." "$stage/"
+  cp -RL "$PKG_DIR/." "$stage/"
   # packages/NAME/README.md documents the package in this repository only.
   rm -f "$stage/README.md"
 
