@@ -74,7 +74,8 @@ Testing:
 
 Upstream quirks:
 
-- Forgejo 16+ ships `Type=notify`, but never reports ready while the web installer runs, so starting a fresh install times out. We switch the unit to `Type=simple`.
+- Forgejo 16.0 to 17.0.2 ship `Type=notify`, but never report ready while the web installer runs, so starting a fresh install times out. We switch the unit to `Type=simple`. Since 17.0.3 upstream ships `Type=exec` for the same reason, which we keep; `prepare` fails on any other `Type`, so a build error "unexpected Type in forgejo.service" means upstream changed the unit again.
+- Anubis 1.29.0 stopped signing each asset (`FILE.asc`): the checksums of all assets are clearsigned in `DIGEST.sha256.asc`, with a new key (`6E0A732D...CAFDD9B6`, certified by the previous one). A 404 on a signature or checksum file usually means upstream changed its release layout; when the key changes too, check that the old pinned key or upstream's documentation vouches for the new one before pinning it.
 - UPX-packed binaries (rathole) crash with `MemoryDenyWriteExecute=yes`. Leave that option out for them and say why in the unit.
 - frps with a configuration that holds only comments listens on 0.0.0.0:7000 with no authentication; the units therefore refuse to start until the configuration has a setting.
 - GoBackup's web UI and API default to 0.0.0.0:2703 without a password and can download backups; the shipped configuration binds it to 127.0.0.1. Without a model, `gobackup run` exits with status 1 (hence `RestartPreventExitStatus=1`).

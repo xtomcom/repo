@@ -2,6 +2,10 @@
 UPSTREAM=TecharoHQ/anubis
 BRANCHES=(1)
 RELEASE=2
+# "Xe Iaso (Anubis Package signing 2026-12-05)", package-signing-2026-12-05.asc
+# from upstream's docs/docs/developer/crypto. The previous key (833F6416...
+# DF02ABFF, which signed up to 1.28.x) certifies it.
+ANUBIS_KEY=6E0A732DA389BD84A94671A950DECCC1CAFDD9B6
 TEST_CMD='
 anubis --version | grep "^Anubis v"
 anubis-robots2policy -h 2>&1 | grep -q robots.txt
@@ -25,14 +29,23 @@ systemctl is-active anubis@web
 '
 
 prepare() {
-  local version=$1 dir=anubis-$1-linux-$2
-  local url=https://github.com/$UPSTREAM/releases/download/v$version/$dir.tar.gz
-  download "$url" "dl/$dir.tar.gz"
-  download "$url.asc" "dl/$dir.tar.gz.asc"
-  # Detached signature by "Techaro Packages Signatures <gpg+packages@techaro.lol>".
-  gpg --dearmor <techaro-packages.asc >dl/keyring.gpg
-  gpgv --keyring "$PWD/dl/keyring.gpg" "dl/$dir.tar.gz.asc" "dl/$dir.tar.gz" ||
-    die "bad signature for $dir.tar.gz"
+  local version=$1 dir=anubis-$1-linux-$2 gnupg fpr sum
+  local base=https://github.com/$UPSTREAM/releases/download/v$version
+  # Since 1.29.0 the assets have no signatures of their own: DIGEST.sha256.asc
+  # is the clearsigned list of their checksums. Check its signature against
+  # the pinned key and only trust the checksums inside the signed body.
+  download "$base/DIGEST.sha256.asc" dl/DIGEST.sha256.asc
+  gnupg=$(mktemp -d)
+  gpg --homedir "$gnupg" -q --import package-signing-2026-12-05.asc 2>/dev/null
+  fpr=$(gpg --homedir "$gnupg" --status-fd 1 -q -o dl/DIGEST.sha256 --decrypt dl/DIGEST.sha256.asc 2>/dev/null |
+    awk '$2 == "VALIDSIG" { print $NF }')
+  rm -rf "$gnupg"
+  [[ $fpr == "$ANUBIS_KEY" ]] || die "bad signature on DIGEST.sha256"
+  download "$base/$dir.tar.gz" "dl/$dir.tar.gz"
+  # BSD-style lines: SHA256 (FILE) = SUM
+  sum=$(awk -v f="($dir.tar.gz)" '$1 == "SHA256" && $2 == f { print $4 }' dl/DIGEST.sha256)
+  [[ -n $sum ]] || die "no checksum for $dir.tar.gz in DIGEST.sha256"
+  verify_sha256 "dl/$dir.tar.gz" "$sum"
   tar -xzf "dl/$dir.tar.gz" -C dl
   install -Dm755 "dl/$dir/bin/anubis" anubis
   install -Dm755 "dl/$dir/bin/anubis-robots2policy" anubis-robots2policy

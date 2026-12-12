@@ -133,13 +133,14 @@ prepare() {
   grep -q '^FORGEJO="/usr/lib/forgejo/forgejo"$' forgejo-wrapper || die "unexpected binary path in fhs wrapper"
   grep -q '^APP_INI="/etc/forgejo/app.ini"$' forgejo-wrapper || die "unexpected app.ini path in fhs wrapper"
   download "$raw/contrib/systemd/forgejo.service" dl/forgejo.service
-  # Type=notify (16 and later) never becomes ready while the web installer
+  # Type=notify (16.0 to 17.0.2) never becomes ready while the web installer
   # runs: Forgejo then sends READY=1 only once all its servers are up, and the
   # installer starts one. "systemctl enable --now forgejo" on a fresh install
-  # would time out, so keep 15's Type=simple.
+  # would time out, so keep 15's Type=simple. Since 17.0.3 upstream ships
+  # Type=exec for the same reason; that one is kept as it is.
   sed -e 's|^ExecStart=/usr/local/bin/forgejo |ExecStart=/usr/bin/forgejo |' \
     -e 's/^Type=notify$/Type=simple/' dl/forgejo.service >forgejo.service
-  grep -q '^Type=simple$' forgejo.service || die "unexpected Type in forgejo.service"
+  grep -Eq '^Type=(simple|exec)$' forgejo.service || die "unexpected Type in forgejo.service"
   grep -q '^ExecStart=/usr/bin/forgejo web --config /etc/forgejo/app.ini$' forgejo.service || die "unexpected ExecStart in forgejo.service"
   download "$raw/LICENSE" LICENSE
   case $PKG_NAME in forgejo) other=forgejo-lts ;; *) other=forgejo ;; esac
