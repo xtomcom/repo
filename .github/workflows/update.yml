@@ -56,6 +56,9 @@ jobs:
     # Publish whatever passed; publish.sh drops releases missing an architecture.
     if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.matrix != '[]' }}
     runs-on: ubuntu-26.04
+    # Normally a few minutes. A crawling upload is better cancelled and rerun
+    # (on another runner) than left holding the publish queue for hours.
+    timeout-minutes: 45
     permissions:
       contents: write
     env:
@@ -102,7 +105,15 @@ jobs:
           else
             check='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
           fi
-          echo "RSYNC_RSH=ssh -i $HOME/.ssh/id $check -o BatchMode=yes" >> "$GITHUB_ENV"
+          echo "RSYNC_RSH=ssh -i $HOME/.ssh/id $check -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" >> "$GITHUB_ENV"
+
+      # The runner is the sender. On a path that drops packets the default
+      # (cubic) can fall to tens of KB/s (one publish crawled at 50 KB/s for
+      # hours); BBR holds up far better.
+      - name: Use BBR congestion control
+        run: |
+          sudo modprobe tcp_bbr && sudo sysctl -w net.ipv4.tcp_congestion_control=bbr ||
+            echo "::warning::could not enable BBR, uploading with $(sysctl -n net.ipv4.tcp_congestion_control)"
 
       - name: Publish
         run: scripts/publish.sh

@@ -91,4 +91,5 @@ Scripts and CI:
 - The package table on the site takes the first description line straight from `packages/NAME/nfpm.yaml`, before `prepare` fills in any placeholders. A shared `nfpm.yaml` with a placeholder on that line needs `SUMMARY` set in `package.sh` (nexttrace, forgejo), or the placeholder shows up on repo.xtom.com.
 - A package that deliberately follows an older line (e.g. `forgejo-lts`) must filter `versions()`, or `check.sh` keeps warning about the newer one.
 - The bot pushes "chore: publish ..." commits to `main`; pull with `--rebase` before pushing.
+- The upload from the runner to the server once crawled at about 50 KB/s for hours. The publish job now sends with BBR, every rsync in `publish.sh` times out after two minutes without data and is tried three times, and the job is cancelled after 45 minutes. Cancelling a slow publish and rerunning only that job is safe: packages go up before the indexes, and the next publish picks up files no index lists.
 - `ci.yml` ignores changes to `versions.json` and Markdown files, so a docs-only push runs no CI.

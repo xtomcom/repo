@@ -27,6 +27,21 @@ RPM_ARCHS=(x86_64 aarch64)
 EL_LINKS=(el9 el10) # old per-release rpm paths, kept as symlinks for existing configs
 EL_DROPPED=(el8)    # unsupported releases, removed from the server
 
+# Every transfer gives up after two minutes without data instead of hanging
+# on a dead connection, and is tried three times. All of them are idempotent.
+rsync() {
+  local try status=0
+  for try in 1 2 3; do
+    status=0
+    command rsync --timeout=120 "$@" || status=$?
+    [[ $status -eq 0 ]] && return 0
+    [[ $try -lt 3 ]] || break
+    log "rsync failed with status $status, retrying"
+    sleep $((try * 10))
+  done
+  return "$status"
+}
+
 # remote_delete DIR FILE...: delete these files in $REPO_DEST/DIR, nothing else.
 remote_delete() {
   local dir=$1 f
@@ -79,8 +94,9 @@ rsync -a --checksum --prune-empty-dirs \
   --include='*/' --include='/deb/dists/***' --include='/rpm/*/repodata/***' --exclude='*' \
   "$REPO_DEST/" "$repo/"
 # Every package file on the server, indexed or not: a publish that failed
-# before its indexes went up leaves files that no index lists.
-rsync -r --list-only --include='/rpm/' --include='/rpm/*/' --include='/rpm/*/Packages/' \
+# before its indexes went up leaves files that no index lists. Not retried: a
+# second attempt would repeat the lines the first one already printed.
+command rsync --timeout=120 -r --list-only --include='/rpm/' --include='/rpm/*/' --include='/rpm/*/Packages/' \
   --include='/rpm/*/Packages/*.rpm' --include='/deb/' --include='/deb/pool/***' --exclude='*' "$REPO_DEST/" |
   awk '$NF ~ /\.(rpm|deb)$/ { print $NF }' > "$WORK/remote-files"
 sed -n 's|^rpm/||p' "$WORK/remote-files" > "$WORK/remote-rpms"
