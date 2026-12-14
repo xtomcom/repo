@@ -28,6 +28,7 @@ Packages use official release binaries from upstream distribution channels, incl
 | `golang` | [go.dev](https://go.dev/dl/) | amd64, arm64 | Metapackage for the newest Go (`golang-1.27`); also `go`. See [Go](#go) |
 | `golang-1.27`, `golang-1.26` | [go.dev](https://go.dev/dl/) | amd64, arm64 | One Go minor version each, installable side by side; also `go1.27`, `go-1.27`, `golang1.27` |
 | `goreleaser` | [goreleaser/goreleaser](https://github.com/goreleaser/goreleaser) | amd64, arm64 | |
+| `hugo`, `hugo-withdeploy` | [gohugoio/hugo](https://github.com/gohugoio/hugo) | amd64, arm64 | Replaces the distribution's `hugo`. `hugo-withdeploy` adds `hugo deploy`; only one of the two can be installed |
 | `maddy` | [foxcpp/maddy](https://github.com/foxcpp/maddy) | amd64, arm64 | `maddy.service`, not enabled by default |
 | `nexttrace`, `nexttrace-tiny`, `ntr` | [nxtrace/NTrace-core](https://github.com/nxtrace/NTrace-core) | amd64, arm64 | Visual route tracing tool: the full build, the lightweight build and the MTR-only build, installable side by side |
 | `nodejs` | [nodejs.org](https://nodejs.org/) | amd64, arm64 | Metapackage for the newest LTS (`nodejs-26`); also `nodejs-lts`. See [Node.js](#nodejs) |

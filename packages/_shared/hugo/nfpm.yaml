@@ -1,0 +1,47 @@
+# hugo and hugo-withdeploy. Placeholders, filled in by prepare() in common.sh:
+# @NAME@ (this package), @OTHER@ (the other one), @SUMMARY@, @DESC@.
+name: @NAME@
+arch: ${ARCH}
+version: ${VERSION}
+# Debian and Ubuntu ship their own, older "hugo"; the epoch makes ours always win.
+epoch: 1
+release: ${RELEASE}
+section: web
+priority: optional
+maintainer: xTom <packages@xtom.com>
+vendor: xTom
+homepage: https://gohugo.io
+license: Apache-2.0
+description: |-
+  @SUMMARY@
+  @DESC@
+# As in Debian's own hugo: git for "hugo mod" and Git information in pages,
+# Go for Hugo Modules.
+recommends:
+  - git
+suggests:
+  - golang
+conflicts:
+  - @OTHER@
+replaces:
+  - @OTHER@
+contents:
+  - src: ./hugo
+    dst: /usr/bin/hugo
+    file_info: {mode: 0755}
+  - src: ./man/
+    dst: /usr/share/man/man1/
+    type: tree
+  - src: ./hugo.bash
+    dst: /usr/share/bash-completion/completions/hugo
+  - src: ./hugo.zsh
+    dst: /usr/share/zsh/site-functions/_hugo
+  - src: ./hugo.fish
+    dst: /usr/share/fish/vendor_completions.d/hugo.fish
+  - src: ./LICENSE
+    dst: /usr/share/doc/@NAME@/copyright
+    packager: deb
+  - src: ./LICENSE
+    dst: /usr/share/licenses/@NAME@/LICENSE
+    type: license
+    packager: rpm
