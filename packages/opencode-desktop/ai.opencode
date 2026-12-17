@@ -1,0 +1,4 @@
+#!/bin/sh
+# Starts OpenCode Desktop. apt/dnf update it, so its own updater is off.
+export OPENCODE_DISABLE_AUTOUPDATE="${OPENCODE_DISABLE_AUTOUPDATE:-1}"
+exec /opt/OpenCode/bin/opencode "$@"

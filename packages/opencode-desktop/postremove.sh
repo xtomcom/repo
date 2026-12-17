@@ -6,7 +6,7 @@ case "$1" in
   remove | purge | 0) ;;
   *) exit 0 ;;
 esac
-profile=/etc/apparmor.d/ai.opencode
+profile=/etc/apparmor.d/opencode-rune-browser-engine
 [ -f $profile ] || exit 0
 if apparmor_status --enabled >/dev/null 2>&1 && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
   apparmor_parser --remove $profile || true

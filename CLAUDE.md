@@ -66,7 +66,7 @@ Testing:
 
 - The Ubuntu Docker image excludes `/usr/share/doc` and `/usr/share/man` on install, so `test -f` on them fails there. Check the package's file list instead: `if command -v dpkg >/dev/null; then dpkg -L NAME; else rpm -ql NAME; fi | grep -q PATH`.
 - The Debian image has no `ps`. Check a service's user with `stat -c %U /proc/$(systemctl show -p MainPID --value UNIT)`.
-- The Rocky image has no `cmp` or `diff`; compare files with `sha256sum`.
+- The Rocky image has no `cmp` or `diff`; compare files with `sha256sum`. EL10 has no Xvfb and no `xwininfo`; GUI tests use `xwfb-run` with mutter there.
 - `$VERSION` is not set inside `TEST_CMD` and `SERVICE_TEST`.
 - A simple TCP service for tunnel tests: `systemd-run --unit echo systemd-socket-activate -l 127.0.0.1:8080 --inetd -a cat`.
 - Test the real behaviour under systemd (`SERVICE_TEST`), not just that the unit file exists. Several bugs below only showed up there.
@@ -80,6 +80,7 @@ Upstream quirks:
 - frps with a configuration that holds only comments listens on 0.0.0.0:7000 with no authentication; the units therefore refuse to start until the configuration has a setting.
 - GoBackup's web UI and API default to 0.0.0.0:2703 without a password and can download backups; the shipped configuration binds it to 127.0.0.1. Without a model, `gobackup run` exits with status 1 (hence `RestartPreventExitStatus=1`).
 - opencode's x64 and x64-baseline tarballs can differ by one byte in the Bun trailer; the package uses the baseline build. bun has a similar check that may fail one day for the same reason.
+- opencode-desktop 2.6.0 went from Electron to a native app whose program is `/usr/bin/opencode`, the path of our `opencode-cli`. We move it to `/opt/OpenCode/bin` and `/opt/OpenCode/share/opencode` (it finds its bundled CLI relative to itself) and start it through `ai.opencode`. Its libraries are loaded at run time, so `ldd` shows none missing; upstream's dependencies lack `libxkbcommon-x11-0`. `prepare` fails when the files in upstream's .deb change.
 - `ntr --version` prints NextTrace's credits without a version number; only `nexttrace` and `nexttrace-tiny` print one.
 - restic runs `fusermount` for `restic mount`. On Debian and Ubuntu `fuse3` has that command; on EL only `fuse` does (`fuse3` has `fusermount3`), so the package recommends a different one per format.
 - Hugo's `hugo_extended_*` assets are the same files as the standard `hugo_*` ones (same checksums), so there is no separate extended package; `hugo_withdeploy_*` is a different, larger binary (`hugo-withdeploy`).
