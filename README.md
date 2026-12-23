@@ -10,6 +10,7 @@ Packages use official release binaries from upstream distribution channels, incl
 
 | Package | Upstream | Architectures | Notes |
 |---|---|---|---|
+| `aliyun` | [aliyun/aliyun-cli](https://github.com/aliyun/aliyun-cli) | amd64, arm64 | Alibaba Cloud CLI, also as `alibabacloud`. Update with apt/dnf, not `aliyun upgrade`; the update notice and telemetry are off (`ALIBABA_CLOUD_CLI_TELEMETRY_DISABLE=0` turns telemetry back on) |
 | `anubis` | [TecharoHQ/anubis](https://github.com/TecharoHQ/anubis) | amd64, arm64 | `anubis@.service` template, not enabled by default |
 | `bun` | [oven-sh/bun](https://github.com/oven-sh/bun) | amd64, arm64 | `bun` and `bunx`. Update with apt/dnf, not `bun upgrade`. [Notes](packages/bun/README.md) |
 | `caddy` | [caddyserver/caddy](https://github.com/caddyserver/caddy) | amd64, arm64 | `caddy.service` and `caddy-api.service`, Debian layout, not enabled by default |

@@ -1,0 +1,41 @@
+name: aliyun
+arch: ${ARCH}
+version: ${VERSION}
+release: ${RELEASE}
+depends:
+  - ca-certificates
+provides:
+  - alibabacloud
+  - aliyun-cli
+section: admin
+priority: optional
+maintainer: xTom <packages@xtom.com>
+vendor: xTom
+homepage: https://github.com/aliyun/aliyun-cli
+license: Apache-2.0
+description: |-
+  Alibaba Cloud command line interface
+  Manages Alibaba Cloud resources by calling the cloud's OpenAPI from the
+  shell. The command is aliyun; alibabacloud is a second name for it.
+contents:
+  - src: ./aliyun
+    dst: /usr/lib/aliyun/aliyun
+    file_info: {mode: 0755}
+  - src: ./aliyun.sh
+    dst: /usr/bin/aliyun
+    file_info: {mode: 0755}
+  - src: /usr/bin/aliyun
+    dst: /usr/bin/alibabacloud
+    type: symlink
+  - src: ./completion.bash
+    dst: /usr/share/bash-completion/completions/aliyun
+  - src: /usr/share/bash-completion/completions/aliyun
+    dst: /usr/share/bash-completion/completions/alibabacloud
+    type: symlink
+  - src: ./LICENSE
+    dst: /usr/share/doc/aliyun/copyright
+    packager: deb
+  - src: ./LICENSE
+    dst: /usr/share/licenses/aliyun/LICENSE
+    type: license
+    packager: rpm

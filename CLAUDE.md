@@ -83,6 +83,7 @@ Upstream quirks:
 - `ntr --version` prints NextTrace's credits without a version number; only `nexttrace` and `nexttrace-tiny` print one.
 - restic runs `fusermount` for `restic mount`. On Debian and Ubuntu `fuse3` has that command; on EL only `fuse` does (`fuse3` has `fusermount3`), so the package recommends a different one per format.
 - Hugo's `hugo_extended_*` assets are the same files as the standard `hugo_*` ones (same checksums), so there is no separate extended package; `hugo_withdeploy_*` is a different, larger binary (`hugo-withdeploy`).
+- aliyun (Alibaba Cloud CLI) releases almost daily and each package is about 90 MB. Its start script `/usr/bin/aliyun` turns off the update notice (`ALIBABA_CLOUD_CLI_NO_UPDATE_NOTIFIER`) and telemetry (`ALIBABA_CLOUD_CLI_TELEMETRY_DISABLE`), both of which upstream ships enabled; the program is `/usr/lib/aliyun/aliyun`, and `aliyun upgrade` run as root would still replace it.
 - cloudflared's self-update is disabled by the marker file `/usr/local/etc/cloudflared/.installedFromPackageManager`, which the package creates.
 - Gitea and Forgejo run as `git`, like upstream's docs and the default SSH clone URL `git@host`. Users migrating a manual install that used another user (e.g. `gitea`) need a `systemctl edit` override with `User=`, `Group=` and `Environment=USER=... HOME=...`, then `gitea admin regenerate keys` and `regenerate hooks` (the old `authorized_keys` and hooks contain the old binary path).
 
