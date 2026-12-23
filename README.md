@@ -36,7 +36,6 @@ Packages use official release binaries from upstream distribution channels, incl
 | `nfpm` | [goreleaser/nfpm](https://github.com/goreleaser/nfpm) | amd64, arm64 | Packaging tool used by this repository |
 | `oha` | [hatoo/oha](https://github.com/hatoo/oha) | amd64, arm64 | HTTP load generator |
 | `opencode-cli` | [anomalyco/opencode](https://github.com/anomalyco/opencode) | amd64, arm64 | opencode 2.x CLI; also installable as `opencode`. [Notes](packages/opencode-cli/README.md) |
-| `opencode-desktop` | [anomalyco/opencode](https://github.com/anomalyco/opencode) | amd64, arm64 | Desktop app, its self-updater disabled; start it with `ai.opencode`; replaces upstream's `opencode` desktop package. [Notes](packages/opencode-desktop/README.md) |
 | `rathole` | [rathole-org/rathole](https://github.com/rathole-org/rathole) | amd64, arm64 | `rathole-server.service` and/or `rathole-client.service`, configs in `/etc/rathole/server.toml` and `/etc/rathole/client.toml`, not enabled by default |
 | `rclone` | [rclone/rclone](https://github.com/rclone/rclone) | amd64, arm64 | |
 | `rdap` | [xtomcom/rdap](https://github.com/xtomcom/rdap) | amd64, arm64 | Replaces Debian/Ubuntu's `rdap` (OpenRDAP). Optional API server: `rdap.service`, config in `/etc/default/rdap`, not enabled by default |

@@ -14,8 +14,9 @@ description: |-
   providers, edits code and runs commands in your project, and can also run
   as a server for other clients.
 # "opencode" lets `apt/dnf install opencode` find us. Upstream's own desktop
-# app packages are named opencode, without an epoch; opencode-desktop conflicts
-# with opencode below 1:0, so the epoch here keeps it from hitting us.
+# app packages are named opencode, without an epoch. Our retired
+# opencode-desktop conflicted with opencode below 1:0, so the epoch here kept
+# it from hitting us; it stays, since published versions carry it.
 overrides:
   deb:
     provides:

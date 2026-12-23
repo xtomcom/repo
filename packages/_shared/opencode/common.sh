@@ -1,6 +1,6 @@
 # shellcheck shell=bash
-# Shared by packages/opencode-cli and packages/opencode-desktop, which are built
-# from the same GitHub releases of anomalyco/opencode.
+# Used by packages/opencode-cli. Kept apart from it since opencode-desktop
+# (retired) was built from the same GitHub releases of anomalyco/opencode.
 UPSTREAM=anomalyco/opencode
 # v1 and v2 are released side by side; we follow v2, which opencode.ai/v2/install
 # installs.
